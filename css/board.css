@@ -1,0 +1,1644 @@
+/* ==========================================================================
+   书桌工作区、顶栏 HUD、动词面板、审视卡与「里德尔手记」抽屉
+   ========================================================================== */
+
+.game-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   顶部黄铜 HUD 栏
+   ========================================================================== */
+.hud-bar {
+  position: relative;
+  z-index: 30;
+  min-height: 50px;
+  padding: 4px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  background: linear-gradient(180deg, rgba(13, 22, 22, 0.96) 0%, rgba(9, 15, 16, 0.94) 100%);
+  border-bottom: 1px solid rgba(207, 163, 78, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
+
+.hud-left,
+.hud-center,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  color: var(--text-ivory);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.hud-brand:hover {
+  color: var(--gold-bright);
+  background: rgba(207, 163, 78, 0.1);
+}
+.brand-sigil {
+  color: var(--emerald);
+  font-size: 15px;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(207, 163, 78, 0.22);
+  margin: 0 2px;
+}
+
+.hud-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(18, 32, 30, 0.85);
+  border: 1px solid rgba(207, 163, 78, 0.26);
+  color: var(--text-parchment);
+}
+.hud-term {
+  padding: 2px 14px 2px 11px;
+  cursor: default;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.hud-term:hover,
+.hud-term:focus-visible {
+  outline: none;
+  border-color: rgba(235, 208, 138, 0.65);
+  background: rgba(24, 42, 38, 0.94);
+  box-shadow: 0 0 14px rgba(207, 163, 78, 0.18);
+}
+.hud-term-script {
+  font-family: "Pinyon Script", "French Script MT", "Snell Roundhand", "Vivaldi", "Lucida Calligraphy", "Brush Script MT", cursive;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  color: #f0dfb4;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  padding-top: 2px;
+}
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+}
+
+.hud-watch {
+  border-color: rgba(217, 122, 43, 0.45);
+  background: rgba(38, 22, 16, 0.72);
+}
+.watch-label {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.watch-val {
+  color: #f0ad69;
+  font-weight: 600;
+}
+.hud-watch.level-high {
+  border-color: rgba(224, 82, 93, 0.75);
+  background: rgba(58, 18, 22, 0.82);
+}
+.hud-watch.level-high .watch-val {
+  color: #ff8089;
+}
+
+/* 时间控制黄铜胶囊（红茶杯暂停 + 三档沙漏流速） */
+.hud-time-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(16, 28, 28, 0.92), rgba(10, 18, 20, 0.96));
+  border: 1px solid rgba(207, 163, 78, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 190, 0.08), 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.capsule-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: rgba(207, 163, 78, 0.24);
+}
+
+/* 顶部统一图标按钮（含流畅自定义羊皮纸悬浮提示） */
+.hud-tool-btn {
+  position: relative;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(207, 163, 78, 0.26);
+  background: rgba(16, 26, 28, 0.84);
+  color: var(--text-parchment);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.hud-time-capsule .hud-tool-btn {
+  border-color: transparent;
+  background: transparent;
+  width: 34px;
+  height: 28px;
+  color: var(--text-muted);
+}
+.hud-tool-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(27, 45, 44, 0.92);
+}
+.hud-tool-btn.active {
+  background: linear-gradient(180deg, rgba(42, 84, 68, 0.92), rgba(22, 50, 40, 0.95));
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(207, 163, 78, 0.24);
+}
+.hud-tool-accent {
+  border-color: rgba(207, 163, 78, 0.5);
+  background: linear-gradient(180deg, rgba(35, 55, 48, 0.9), rgba(20, 34, 31, 0.95));
+  color: var(--gold-bright);
+}
+.hud-music-btn.active {
+  color: var(--emerald);
+  border-color: rgba(47, 163, 107, 0.48);
+  background: rgba(20, 45, 36, 0.58);
+}
+.hud-music-btn.is-muted {
+  color: var(--text-muted);
+  border-color: rgba(207, 163, 78, 0.24);
+  background: rgba(16, 24, 26, 0.78);
+}
+
+.hud-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+.hud-svg-icon {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+/* 顶部红茶杯图标热气状态：播放时轻晃，暂停时静止并泛金光 */
+.icon-teacup .hud-tea-steam {
+  animation: hudSteamFloat 2.4s infinite ease-in-out;
+  transform-origin: 10px 6px;
+}
+.speed-toggle-btn.active .icon-teacup .hud-tea-steam {
+  animation: none;
+  opacity: 0.22;
+}
+@keyframes hudSteamFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-1.4px); opacity: 0.35; }
+}
+
+/* 顶部音乐盒静音斜线与音符状态 */
+.icon-music-box .hud-mute-slash {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.hud-music-btn.is-muted .icon-music-box .hud-mute-slash {
+  opacity: 0.92;
+}
+.hud-music-btn.is-muted .icon-music-box .hud-music-note {
+  opacity: 0.25;
+}
+
+/* 顶部时间转换器悬浮旋转 */
+.hud-turner-btn:hover .icon-time-turner .tt-inner {
+  transform-origin: 12px 12px;
+  animation: timeTurnerSpin 1.8s linear infinite;
+}
+@keyframes timeTurnerSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 顶部图标按钮与英文花体学年徽章的自定义羊皮纸暗金悬浮提示（零延迟、清晰易读） */
+.hud-tool-btn[data-tooltip]::after,
+.hud-term[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  padding: 5px 11px;
+  border-radius: 5px;
+  background: rgba(11, 20, 21, 0.96);
+  border: 1px solid rgba(207, 163, 78, 0.56);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+  color: var(--text-ivory);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+  z-index: 90;
+}
+.hud-tool-btn[data-tooltip]::before,
+.hud-term[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: rgba(11, 20, 21, 0.96);
+  border-left: 1px solid rgba(207, 163, 78, 0.56);
+  border-top: 1px solid rgba(207, 163, 78, 0.56);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0.14s ease;
+  z-index: 91;
+}
+.hud-tool-btn[data-tooltip-align="right"]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-4px);
+}
+.hud-tool-btn[data-tooltip]:hover::after,
+.hud-tool-btn[data-tooltip]:focus-visible::after,
+.hud-term[data-tooltip]:hover::after,
+.hud-term[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.hud-tool-btn[data-tooltip-align="right"]:hover::after,
+.hud-tool-btn[data-tooltip-align="right"]:focus-visible::after {
+  transform: translateY(0);
+}
+.hud-tool-btn[data-tooltip]:hover::before,
+.hud-tool-btn[data-tooltip]:focus-visible::before,
+.hud-term[data-tooltip]:hover::before,
+.hud-term[data-tooltip]:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+}
+/* 音乐盒菜单展开时隐藏悬浮提示，避免重叠 */
+.music-box-wrap.is-open .hud-music-btn::after,
+.music-box-wrap.is-open .hud-music-btn::before {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 魔法音乐盒悬浮弹出菜单 */
+.music-box-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.music-box-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 224px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 20, 21, 0.97);
+  border: 1px solid rgba(207, 163, 78, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 95;
+  animation: fadeIn 0.14s ease;
+}
+.music-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px;
+  border-bottom: 1px solid rgba(207, 163, 78, 0.22);
+}
+.music-popover-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+}
+.music-popover-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+}
+.music-toggle-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(207, 163, 78, 0.18);
+  background: rgba(18, 30, 31, 0.72);
+  color: var(--text-ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.music-toggle-row:hover {
+  border-color: rgba(207, 163, 78, 0.5);
+  background: rgba(24, 42, 40, 0.88);
+}
+.music-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.music-row-name {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--text-ivory);
+}
+.music-row-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.music-switch-pill {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(207, 163, 78, 0.3);
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.music-switch-pill::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.music-toggle-row.active .music-switch-pill {
+  background: rgba(47, 163, 107, 0.35);
+  border-color: var(--emerald);
+}
+.music-toggle-row.active .music-switch-pill::after {
+  transform: translateX(16px);
+  background: #6bf2ba;
+  box-shadow: 0 0 8px rgba(107, 242, 186, 0.7);
+}
+
+.unread-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-bright);
+}
+
+/* ==========================================================================
+   柔和的新手引导条
+   ========================================================================== */
+.onboarding-banner {
+  position: absolute;
+  top: 62px;
+  left: 16px;
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(560px, calc(100vw - 420px));
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(13, 25, 24, 0.94);
+  border: 1px solid rgba(207, 163, 78, 0.52);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  font-size: 12.5px;
+  color: var(--text-ivory);
+  line-height: 1.45;
+  animation: fadeIn 0.25s ease;
+}
+.onboarding-sigil {
+  color: var(--gold-bright);
+  font-size: 13px;
+}
+.onboarding-close {
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 163, 78, 0.35);
+  background: rgba(207, 163, 78, 0.12);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.onboarding-close:hover {
+  background: rgba(207, 163, 78, 0.24);
+}
+
+/* ==========================================================================
+   霍格沃茨实木书桌视口与有限桌面世界层
+   外圈为幽暗石板地窖，中央为带黄铜包角与祖母绿压纹皮垫的 1940s 雕花胡桃木书桌
+   ========================================================================== */
+.board-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: clip;
+  cursor: grab;
+  /* 书桌外圈：微弱烛光照映的霍格沃茨地窖暗石板地板 */
+  background-color: #060b0c;
+  background-image:
+    radial-gradient(ellipse 75% 70% at 50% 50%, rgba(16, 30, 32, 0.72) 0%, rgba(5, 9, 10, 0.96) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 110px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 110px);
+}
+.board-viewport.is-panning {
+  cursor: grabbing;
+}
+
+/* 烛火暗角晕影 */
+.board-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(ellipse 88% 86% at 50% 50%, transparent 62%, rgba(2, 5, 6, 0.68) 100%);
+}
+
+.board-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3760px;
+  height: 2470px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.board-world.is-camera-gliding {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1.6× 宏阔霍格沃茨雕花胡桃木实木书桌实体（3320×2110，与卡牌形成更具分量感的比例） */
+.hogwarts-desk {
+  position: absolute;
+  left: 220px;
+  top: 180px;
+  width: 3320px;
+  height: 2110px;
+  border-radius: 26px;
+  pointer-events: none;
+  box-shadow:
+    0 54px 140px rgba(0, 0, 0, 0.95),
+    0 18px 44px rgba(0, 0, 0, 0.88),
+    0 0 0 3px #050808;
+}
+
+/* 外层厚重雕花胡桃木桌框（模拟真实木纹与双层斜边） */
+.desk-wood-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 220, 175, 0.025) 0 3px,
+      transparent 3px 18px,
+      rgba(0, 0, 0, 0.08) 18px 24px
+    ),
+    linear-gradient(155deg, #3c2618 0%, #27180f 48%, #1a0f09 100%);
+  border-top: 4px solid #593a24;
+  border-left: 4px solid #492f1d;
+  border-right: 4px solid #120a06;
+  border-bottom: 6px solid #0c0603;
+  box-shadow:
+    inset 0 0 0 14px rgba(14, 8, 4, 0.42),
+    inset 0 0 34px rgba(0, 0, 0, 0.72);
+}
+
+/* 四角复古黄铜包角装饰 */
+.desk-corner-brass {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border: 4px solid #b88c3e;
+  box-shadow: inset 0 0 0 1px rgba(245, 222, 160, 0.35), 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+.desk-corner-brass.tl { top: 12px; left: 12px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.desk-corner-brass.tr { top: 12px; right: 12px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.desk-corner-brass.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.desk-corner-brass.br { bottom: 12px; right: 12px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+/* 顶框正中镶嵌的黄铜姓名铭牌 */
+.desk-plaque {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 28px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4b381b 0%, #2b1f0e 100%);
+  border: 1.5px solid #b88c3e;
+  color: #e6cb85;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 232, 175, 0.3);
+}
+
+/* 内嵌霍格沃茨斯莱特林复古压纹皮革写字桌垫 */
+.desk-leather-mat {
+  position: absolute;
+  inset: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 50%, #193a35 0%, #102625 56%, #081517 100%);
+  border: 2.5px solid #090e0e;
+  box-shadow:
+    inset 0 18px 48px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(207, 163, 78, 0.22);
+}
+
+/* 霍格沃茨烫金星象、哥特蛇纹角花与斯莱特林暗压皮纹图层 */
+.desk-surface-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.desk-blotter-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 皮革桌垫上的极细暗金定位微格（仅做轻柔质感衬底） */
+.desk-gold-inlay {
+  position: absolute;
+  inset: 22px;
+  border-radius: 6px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(207, 163, 78, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(207, 163, 78, 0.022) 1px, transparent 1px);
+  background-size: 132px 176px;
+  background-position: 42px 34px;
+}
+
+/* 左上角温暖炉火/台灯投射出的呼吸暖光光晕 */
+.desk-candle-glow {
+  position: absolute;
+  top: -190px;
+  left: -190px;
+  width: 1180px;
+  height: 1180px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(242, 184, 92, 0.22) 0%, rgba(212, 134, 52, 0.09) 42%, transparent 72%);
+  animation: candleFlicker 4.4s infinite ease-in-out;
+}
+
+@keyframes candleFlicker {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  25% { opacity: 0.78; transform: scale(0.975); }
+  50% { opacity: 1.0; transform: scale(1.025); }
+  75% { opacity: 0.85; transform: scale(0.99); }
+}
+
+/* 四角可交互 2.5D 魔法摆件层（拖牌时自动穿透，平日可直接点击触发功能与特效） */
+.desk-props-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.desk-prop {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+.desk-prop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.desk-prop:hover {
+  transform: scale(1.035);
+  filter: drop-shadow(0 0 26px rgba(235, 208, 138, 0.34));
+}
+.desk-prop:active {
+  transform: scale(0.99);
+}
+/* 正在拖拽卡牌时让摆件完全穿透，绝不误触 */
+.board-viewport.is-card-dragging .desk-prop {
+  pointer-events: none;
+}
+
+/* 摆件悬浮时的复古羊皮纸铭签 */
+.desk-prop-label {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%) translateY(6px);
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(9, 17, 18, 0.94);
+  border: 2px solid rgba(207, 163, 78, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+  color: #f4ebd6;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.desk-prop:hover .desk-prop-label,
+.desk-prop:focus-visible .desk-prop-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.prop-yew-wand .desk-prop-label,
+.prop-astrolabe .desk-prop-label {
+  bottom: auto;
+  top: -18px;
+  transform: translateX(-50%) translateY(-6px);
+}
+.prop-yew-wand:hover .desk-prop-label,
+.prop-astrolabe:hover .desk-prop-label,
+.prop-yew-wand:focus-visible .desk-prop-label,
+.prop-astrolabe:focus-visible .desk-prop-label {
+  transform: translateX(-50%) translateY(0);
+}
+
+.prop-teacup {
+  top: 78px;
+  left: 88px;
+  width: 374px;
+  height: 374px;
+}
+
+.prop-quill-seal {
+  top: 84px;
+  right: 90px;
+  width: 460px;
+  height: 362px;
+}
+
+.prop-yew-wand {
+  bottom: 72px;
+  left: 104px;
+  width: 710px;
+  height: 214px;
+}
+
+.prop-astrolabe {
+  bottom: 84px;
+  right: 98px;
+  width: 356px;
+  height: 356px;
+}
+
+/* —— 摆件特效 1：红茶杯袅袅热气 + 暂停金环 + 同心茶面涟漪 —— */
+.tea-steam {
+  opacity: 0;
+  animation: teaSteamRise 3.8s infinite ease-in-out;
+}
+.tea-steam-2 { animation-delay: 1.1s; }
+.tea-steam-3 { animation-delay: 2.2s; }
+@keyframes teaSteamRise {
+  0% { transform: translateY(10px) scaleX(0.95); opacity: 0; }
+  30% { opacity: 0.34; }
+  70% { opacity: 0.18; }
+  100% { transform: translateY(-22px) scaleX(1.12); opacity: 0; }
+}
+.tea-paused-ring {
+  opacity: 0;
+  transform-origin: 112px 116px;
+  transition: opacity 0.3s ease;
+}
+.game-shell.is-paused .tea-steam {
+  animation-play-state: paused;
+  opacity: 0.08 !important;
+}
+.game-shell.is-paused .tea-paused-ring {
+  opacity: 0.85;
+  animation: teaPauseRingSpin 18s linear infinite;
+}
+@keyframes teaPauseRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tea-ripple {
+  opacity: 0;
+  transform-origin: 112px 116px;
+}
+.prop-teacup.is-fx-rippling .tea-ripple-1 {
+  animation: teaRippleOut 0.95s ease-out forwards;
+}
+.prop-teacup.is-fx-rippling .tea-ripple-2 {
+  animation: teaRippleOut 0.95s 0.16s ease-out forwards;
+}
+.prop-teacup.is-fx-rippling .tea-ripple-3 {
+  animation: teaRippleOut 0.95s 0.32s ease-out forwards;
+}
+@keyframes teaRippleOut {
+  0% { transform: scale(0.35); opacity: 0.92; stroke-width: 2.8; }
+  100% { transform: scale(4.7); opacity: 0; stroke-width: 0.6; }
+}
+
+/* —— 摆件特效 2：羽毛笔挥笔书写 + 金绿墨迹流光 + 未读火漆光晕 —— */
+.prop-quill-body {
+  transform-origin: 42px 142px;
+}
+.prop-quill-seal.is-fx-writing .prop-quill-body {
+  animation: quillWriteMotion 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes quillWriteMotion {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  22% { transform: translate(-14px, 10px) rotate(-14deg); }
+  48% { transform: translate(18px, -4px) rotate(8deg); }
+  74% { transform: translate(32px, 6px) rotate(-9deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.quill-flourish {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  opacity: 0;
+}
+.quill-spark {
+  opacity: 0;
+}
+.prop-quill-seal.is-fx-writing .quill-flourish {
+  animation: quillInkDraw 0.85s ease-out forwards;
+}
+.prop-quill-seal.is-fx-writing .quill-spark {
+  animation: quillSparkPop 0.8s ease-out forwards;
+}
+@keyframes quillInkDraw {
+  0% { stroke-dashoffset: 180; opacity: 0.95; }
+  60% { stroke-dashoffset: 0; opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes quillSparkPop {
+  0% { opacity: 0; transform: scale(0.3); }
+  35% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+.wax-unread-halo {
+  opacity: 0;
+  transform-origin: 202px 157px;
+}
+.prop-quill-seal.has-unread .wax-unread-halo {
+  animation: waxUnreadPulse 2.2s infinite ease-in-out;
+}
+@keyframes waxUnreadPulse {
+  0%, 100% { transform: scale(0.86); opacity: 0.12; }
+  50% { transform: scale(1.16); opacity: 0.65; }
+}
+
+/* —— 摆件特效 3：紫杉木魔杖轻挥施咒 + 杖尖翠金星爆 —— */
+.prop-wand-body {
+  transform-origin: 54px 68px;
+}
+.prop-yew-wand.is-fx-casting .prop-wand-body {
+  animation: wandFlickCast 0.72s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+@keyframes wandFlickCast {
+  0% { transform: rotate(0deg) translate(0, 0); }
+  25% { transform: rotate(7deg) translate(-6px, 8px); }
+  55% { transform: rotate(-11deg) translate(12px, -16px); }
+  78% { transform: rotate(2.5deg) translate(2px, -2px); }
+  100% { transform: rotate(0deg) translate(0, 0); }
+}
+
+.wand-spell-burst {
+  opacity: 0;
+}
+.prop-yew-wand.is-fx-casting .wand-spell-burst {
+  opacity: 1;
+}
+.prop-yew-wand.is-fx-casting .wand-shockwave {
+  animation: wandShockwave 0.72s ease-out forwards;
+}
+.prop-yew-wand.is-fx-casting .wand-star-core {
+  animation: wandStarBurst 0.72s ease-out forwards;
+}
+.prop-yew-wand.is-fx-casting .wand-spark-dot {
+  animation: wandSparkFly 0.76s ease-out forwards;
+}
+@keyframes wandShockwave {
+  0% { transform: scale(0.3); opacity: 0.95; }
+  100% { transform: scale(6.2); opacity: 0; }
+}
+@keyframes wandStarBurst {
+  0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  30% { transform: scale(1.45) rotate(35deg); opacity: 1; }
+  100% { transform: scale(0.5) rotate(90deg); opacity: 0; }
+}
+@keyframes wandSparkFly {
+  0% { transform: scale(0.2); opacity: 0; }
+  28% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* —— 摆件特效 4：黄铜指南针指针游移 + 居中回北旋转与校准金环 —— */
+.prop-needle-spin-wrap {
+  transform-origin: 106px 114px;
+}
+.prop-astrolabe.is-fx-spinning .prop-needle-spin-wrap {
+  animation: compassSnapNorth 0.85s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+@keyframes compassSnapNorth {
+  0% { transform: rotate(0deg); }
+  72% { transform: rotate(742deg); }
+  88% { transform: rotate(710deg); }
+  100% { transform: rotate(720deg); }
+}
+
+.compass-pulse-ring {
+  opacity: 0;
+  transform-origin: 106px 114px;
+}
+.prop-astrolabe.is-fx-spinning .compass-pulse-ring {
+  animation: compassPulse 0.82s ease-out forwards;
+}
+@keyframes compassPulse {
+  0% { transform: scale(0.45); opacity: 0.95; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+
+.prop-needle-drift {
+  transform-origin: 106px 114px;
+  animation: needleDrift 14s infinite ease-in-out;
+}
+
+@keyframes needleDrift {
+  0%, 100% { transform: rotate(-16deg); }
+  45% { transform: rotate(22deg); }
+  75% { transform: rotate(-4deg); }
+}
+
+.verbs-layer,
+.cards-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.verbs-layer { z-index: 2; }
+.cards-layer { z-index: 4; }
+
+/* 拖拽卡牌时的全局顶层浮层（独立于 board-world 变换上下文，永远盖在右侧抽屉之上！） */
+.drag-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.drag-portal .table-card {
+  position: fixed;
+  margin: 0;
+  pointer-events: none;
+  z-index: 95;
+  box-shadow:
+    0 26px 48px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(235, 208, 138, 0.92);
+}
+
+/* 拖拽悬浮提示 */
+.drag-hint {
+  position: fixed;
+  z-index: 98;
+  pointer-events: none;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 18, 19, 0.94);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   底部飘字低语（叙事 Toast）
+   ========================================================================== */
+.whisper-stack {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: min(560px, 90vw);
+}
+
+.whisper-toast {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 18, 19, 0.93);
+  border: 1px solid rgba(207, 163, 78, 0.45);
+  color: var(--text-ivory);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+  animation: fadeIn 0.25s ease;
+}
+.whisper-toast.tone-warn {
+  border-color: rgba(224, 82, 93, 0.72);
+  color: #f6c4c7;
+}
+.whisper-toast.tone-emerald {
+  border-color: rgba(47, 163, 107, 0.72);
+  color: #c8f1dc;
+}
+
+/* ==========================================================================
+   左下角卡牌审视卡（仿《密教模拟器》曲别针旧羊皮纸档案便签）
+   ========================================================================== */
+.inspector-dock {
+  position: absolute;
+  left: 16px;
+  bottom: 34px;
+  z-index: 24;
+  width: 344px;
+  max-width: calc(100vw - 32px);
+  padding: 16px 18px 15px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #eae4d6 0%, #ded7c6 100%);
+  border: 1px solid #2b3538;
+  color: #1a2224;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  animation: fadeIn 0.16s ease;
+}
+
+/* 顶部曲别针金属装饰 */
+.inspector-dock::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 22px;
+  width: 14px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid #8a9599;
+  border-bottom-color: transparent;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.dock-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(207, 163, 78, 0.28);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dock-close:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+.inspector-dock .dock-close {
+  border-color: rgba(26, 34, 36, 0.25);
+  color: #4b585c;
+}
+.inspector-dock .dock-close:hover {
+  color: #111618;
+  border-color: #1a2224;
+}
+
+.inspector-top {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 11px;
+  padding-right: 22px;
+}
+
+.inspector-art {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1.5px solid #161d20;
+  background: #0b1315;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+.inspector-art img,
+.inspector-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.inspector-category {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #466066;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.inspector-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #13181a;
+}
+
+.inspector-timer {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9e3d18;
+}
+
+.inspector-desc {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #29383c;
+}
+
+.inspector-aspects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aspect-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  border-radius: 3px;
+  background: #172429;
+  border: 1px solid #0b1214;
+  font-size: 11.5px;
+  color: #efe9dc;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.aspect-chip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.aspect-chip-val {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 11.5px;
+}
+
+.inspector-hint {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(26, 34, 36, 0.25);
+  font-size: 12px;
+  color: #1c5c43;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   右侧动词行动面板 & 里德尔手记抽屉
+   ========================================================================== */
+.verb-drawer,
+.notebook-drawer {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  bottom: 24px;
+  z-index: 25;
+  width: 368px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid rgba(207, 163, 78, 0.48);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  animation: fadeIn 0.18s ease;
+}
+
+/* 行动槽浮窗：宽敞支持 3 槽并排与 4 槽双排，内容自适应高度并可自由拖动 */
+.verb-drawer {
+  width: 404px;
+  bottom: auto;
+  max-height: calc(100% - 32px);
+}
+.verb-drawer.is-panel-dragging {
+  animation: none;
+  border-color: rgba(235, 208, 138, 0.85);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(235, 208, 138, 0.42);
+}
+
+.notebook-drawer {
+  z-index: 28;
+  width: 392px;
+}
+
+.drawer-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px 13px;
+  background: linear-gradient(180deg, rgba(22, 38, 35, 0.85), rgba(13, 21, 23, 0.7));
+  border-bottom: 1px solid rgba(207, 163, 78, 0.28);
+}
+
+.drawer-header.is-draggable {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.drawer-header.is-draggable:hover {
+  background: linear-gradient(180deg, rgba(29, 50, 45, 0.92), rgba(16, 27, 29, 0.78));
+}
+.verb-drawer.is-panel-dragging .drawer-header.is-draggable {
+  cursor: grabbing;
+}
+
+.drawer-drag-grip {
+  color: rgba(207, 163, 78, 0.55);
+  font-size: 14px;
+  letter-spacing: -1px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-right: -4px;
+  transition: color 0.15s ease;
+}
+.drawer-header.is-draggable:hover .drawer-drag-grip,
+.verb-drawer.is-panel-dragging .drawer-drag-grip {
+  color: var(--gold-bright);
+}
+
+.drawer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 26px;
+}
+
+.drawer-verb-art {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(207, 163, 78, 0.45);
+  background: #0a1213;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.drawer-subtitle {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.drawer-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--text-ivory);
+  letter-spacing: 0.06em;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.verb-flavor {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--text-parchment);
+  padding: 10px 12px;
+  background: rgba(8, 14, 15, 0.56);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+}
+
+/* 动词槽内的卡牌插槽网格 */
+.verb-slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 6px 0;
+}
+.verb-slots-grid.is-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 148px);
+  justify-content: center;
+  gap: 10px;
+}
+.verb-slots-grid.is-grid-4 .verb-slot-box {
+  width: 148px;
+}
+.verb-slots-grid.is-grid-4 .slot-filled-art {
+  width: 128px;
+}
+
+.verb-slot-box {
+  position: relative;
+  width: 108px;
+  min-height: 142px;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed rgba(207, 163, 78, 0.42);
+  background: var(--bg-slot);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.verb-slot-box:hover {
+  border-color: var(--gold-bright);
+  background: rgba(24, 42, 38, 0.72);
+}
+.verb-slot-box.is-targeted {
+  border-style: solid;
+  border-color: var(--gold-bright);
+  background: rgba(34, 62, 52, 0.75);
+  box-shadow: 0 0 18px rgba(207, 163, 78, 0.35);
+}
+.verb-slot-box.is-filled {
+  border-style: solid;
+  border-color: rgba(207, 163, 78, 0.75);
+  background: #121c20;
+  padding: 6px;
+}
+
+.slot-label {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--gold-bright);
+}
+.slot-req {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.slot-optional-tag {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.slot-filled-art {
+  width: 94px;
+  height: 82px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(207, 163, 78, 0.35);
+}
+.slot-filled-art img,
+.slot-filled-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.slot-filled-name {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--text-ivory);
+  line-height: 1.3;
+}
+.slot-remove-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* 配方预览盒 */
+.recipe-preview-box {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 34, 31, 0.65);
+  border: 1px solid rgba(47, 163, 107, 0.38);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.recipe-preview-box.is-synergy {
+  background: linear-gradient(180deg, rgba(28, 52, 42, 0.82), rgba(16, 30, 28, 0.88));
+  border-color: rgba(235, 208, 138, 0.72);
+  box-shadow: 0 0 18px rgba(207, 163, 78, 0.2);
+  animation: synergyFlash 0.45s ease;
+}
+.synergy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(207, 163, 78, 0.18);
+  border: 1px solid rgba(235, 208, 138, 0.55);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+@keyframes synergyFlash {
+  0% { box-shadow: 0 0 0 2px rgba(235, 208, 138, 0.9), 0 0 28px rgba(207, 163, 78, 0.55); }
+  100% { box-shadow: 0 0 18px rgba(207, 163, 78, 0.2); }
+}
+.recipe-preview-box.is-empty {
+  background: rgba(12, 18, 20, 0.55);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.recipe-preview-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--gold-bright);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.recipe-preview-duration {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--emerald);
+}
+.recipe-preview-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-parchment);
+}
+
+/* 行动运行进度条 */
+.running-progress-wrap {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 16, 17, 0.8);
+  border: 1px solid rgba(207, 163, 78, 0.35);
+}
+.running-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+.running-title {
+  font-family: var(--font-serif);
+  color: var(--gold-bright);
+}
+.running-secs {
+  font-family: var(--font-mono);
+  color: var(--emerald);
+}
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald), var(--gold-bright));
+  transition: width 0.12s linear;
+}
+
+/* 结果收取卡列表 */
+.result-cards-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.result-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 4px;
+  background: rgba(16, 26, 28, 0.92);
+  border: 1px solid rgba(207, 163, 78, 0.4);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--text-ivory);
+}
+.result-card-chip-art {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.result-card-chip-art img,
+.result-card-chip-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   里德尔手记标签与列表
+   ========================================================================== */
+.notebook-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid rgba(207, 163, 78, 0.25);
+  background: rgba(9, 15, 16, 0.72);
+}
+
+.nb-tab {
+  padding: 10px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.nb-tab:hover {
+  color: var(--text-ivory);
+}
+.nb-tab.active {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+  background: rgba(207, 163, 78, 0.08);
+}
+
+.notebook-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nb-entry {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 17, 18, 0.78);
+  border: 1px solid rgba(207, 163, 78, 0.2);
+}
+.nb-entry.is-active-clue {
+  border-left: 3px solid var(--emerald);
+}
+.nb-entry.is-done-clue {
+  opacity: 0.55;
+  border-left: 3px solid var(--text-dim);
+}
+.nb-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.nb-entry-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--gold-bright);
+}
+.nb-entry-tag {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(47, 163, 107, 0.16);
+  color: var(--emerald);
+}
+.nb-entry-body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-parchment);
+}
+.nb-empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+/* 结局卡片 */
+.ending-item {
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background: rgba(12, 20, 22, 0.85);
+  border: 1px solid rgba(207, 163, 78, 0.22);
+  margin-bottom: 10px;
+}
+.ending-item.is-unlocked {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(22, 42, 36, 0.7), rgba(14, 21, 23, 0.92));
+}
+.ending-item.is-locked {
+  opacity: 0.62;
+}

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   六大行动槽（Verbs）定义
+   ========================================================================== */
+
+export const VERBS = {
+  study: {
+    id: 'study',
+    name: '研习',
+    enName: 'STUDY',
+    art: 'verb_study',
+    kind: 'manual',
+    unlockedAtStart: true,
+    defaultPos: { x: 1680, y: 780 },
+    flavor: '书桌上的烛芯轻轻作响。无论是应付 O.W.L.s 的厚重课本，还是在羊皮纸背面研究黑魔法，寂静总是最好的掩护。',
+  },
+  converse: {
+    id: 'converse',
+    name: '周旋',
+    enName: 'CONVERSE',
+    art: 'verb_converse',
+    kind: 'manual',
+    unlockedAtStart: true,
+    defaultPos: { x: 1880, y: 780 },
+    flavor: '在霍格沃茨，恰当的措辞往往比魔咒更省力。应付教授、结交同学、拜访迪佩特校长，或用体面借口抹去不合时宜的怀疑。',
+  },
+  explore: {
+    id: 'explore',
+    name: '夜游',
+    enName: 'EXPLORE',
+    art: 'verb_explore',
+    kind: 'manual',
+    unlockedAtStart: false,
+    defaultPos: { x: 2080, y: 780 },
+    flavor: '熄灯钟声响过之后，城堡呈现出另一副面貌。胸前的斯莱特林级长徽章，是通往禁书区、禁林、霍格莫德与密室入口的通行证。',
+  },
+  ritual: {
+    id: 'ritual',
+    name: '仪式',
+    enName: 'RITUAL',
+    art: 'verb_ritual',
+    kind: 'manual',
+    unlockedAtStart: false,
+    defaultPos: { x: 2280, y: 780 },
+    flavor: '当密室开启、手稿齐备、容器就位，生与死的界线便只剩最后一步。',
+  },
+  term_clock: {
+    id: 'term_clock',
+    name: '学期时钟',
+    enName: 'THE TERM',
+    art: 'verb_term',
+    kind: 'auto',
+    unlockedAtStart: false,
+    defaultPos: { x: 1480, y: 780 },
+    flavor: '1942 至 1943 年的霍格沃茨按月份缓缓推进。流逝的时间会带来新的节点，也可能在平静的月份里滋生意外风波。',
+  },
+  dumbledore_watch: {
+    id: 'dumbledore_watch',
+    name: '邓布利多的凝视',
+    enName: 'THE WATCH',
+    art: 'verb_watch',
+    kind: 'threat',
+    unlockedAtStart: false,
+    defaultPos: { x: 1220, y: 1030 },
+    flavor: '变形术教授阿不思·邓布利多从未完全相信你的表象。当桌上残留疑云、流言或痕迹时，他会冷静审视你的动向；你可以用完美伪装、声望或荣誉奖杯化解。',
+  },
+};

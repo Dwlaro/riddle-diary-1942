@@ -1,0 +1,362 @@
+/* ==========================================================================
+   桌游实体卡牌 & 动词行动槽令牌（严格参照《密教模拟器》实机视觉规范）
+   - 实体卡：2:3 竖版比例、上部 70% 全出血版画卡图 + 下部 30% 温润米白旧纸标题板
+   - 行动槽：厚重 3D 斜角深青石板方砖 + 高饱和纯色底板配粗黑木刻线稿
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 行动槽令牌（3D Beveled Square Verb Tile）
+   ========================================================================== */
+.verb-token {
+  position: absolute;
+  width: 120px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  transition: transform 0.16s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.verb-tile-body {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  padding: 8px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #1d4954 0%, #102d36 52%, #08181e 100%);
+  border-top: 2px solid #2b6472;
+  border-left: 2px solid #235562;
+  border-right: 2px solid #061217;
+  border-bottom: 3px solid #040c0f;
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.72),
+    0 3px 6px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.65);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.verb-token:hover .verb-tile-body {
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(103, 211, 232, 0.28);
+}
+
+.verb-token.is-selected .verb-tile-body {
+  box-shadow:
+    0 0 0 2px #7ce0f5,
+    0 14px 30px rgba(0, 0, 0, 0.82);
+}
+
+.verb-token.is-threat .verb-tile-body {
+  background: linear-gradient(145deg, #3c2924 0%, #241816 55%, #120b0a 100%);
+  border-top-color: #634238;
+  border-left-color: #4f352d;
+}
+
+/* 拖起卡牌时，兼容动词槽高亮，不兼容微暗 */
+.verb-token.is-drop-eligible .verb-tile-body {
+  animation: pulseGold 1.3s infinite ease-in-out;
+}
+.verb-token.is-drop-eligible {
+  z-index: 14;
+}
+.verb-token.is-drop-hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.verb-token.is-drop-hover .verb-tile-body {
+  box-shadow: 0 0 0 3px #f4dfa0, 0 0 30px rgba(235, 208, 138, 0.75);
+}
+.verb-token.is-drop-dimmed {
+  opacity: 0.4;
+}
+
+/* 行动完成等待收取的呼吸光 */
+.verb-token.state-completed .verb-tile-body {
+  animation: pulseGold 1.35s infinite ease-in-out;
+}
+
+.verb-token.is-spawning {
+  animation: cardSpawn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verb-art-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #0a1113;
+  border: 2px solid #070b0d;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.verb-art-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 运行时：顶部黑色药丸倒计时（严格对齐密教模拟器实机样式） */
+.verb-top-timer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(6, 11, 14, 0.94);
+  border: 1px solid rgba(124, 224, 245, 0.65);
+  color: #f4f7f8;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+/* 细青白进度框线 */
+.verb-progress-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+}
+
+.verb-complete-seal {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 6;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e5585f, #8f1d24);
+  border: 1.5px solid var(--gold-bright);
+  color: #fff6dc;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.78);
+}
+
+.verb-label-plate {
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: rgba(7, 14, 17, 0.86);
+  border: 1px solid rgba(124, 224, 245, 0.22);
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.verb-label {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-ivory);
+  line-height: 1.25;
+}
+
+.verb-status-sub {
+  font-size: 10px;
+  color: #8ea9b0;
+  max-width: 108px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.verb-token.state-running .verb-status-sub {
+  color: #7ce0f5;
+}
+.verb-token.state-completed .verb-status-sub {
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   2. 桌面实体卡牌（严格 2:3 密教模拟器风格：全出血卡图 + 米白旧纸标题板）
+   ========================================================================== */
+.table-card {
+  position: absolute;
+  width: 112px;
+  height: 164px;
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+  background: #e3ded2;
+  border: 1px solid rgba(5, 8, 10, 0.92);
+  box-shadow:
+    0 9px 20px rgba(0, 0, 0, 0.72),
+    0 2px 5px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  cursor: grab;
+  pointer-events: auto;
+  transition: box-shadow 0.16s ease, opacity 0.2s ease, filter 0.2s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.table-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #e3ded2;
+}
+
+.table-card:hover {
+  z-index: 30;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.8),
+    0 0 0 1.5px rgba(235, 224, 198, 0.65);
+}
+
+.table-card.is-selected {
+  box-shadow:
+    0 0 0 2.5px #7ce0f5,
+    0 16px 32px rgba(0, 0, 0, 0.85);
+}
+
+.table-card.is-dragging {
+  cursor: grabbing;
+  z-index: 90 !important;
+  box-shadow:
+    0 24px 44px rgba(0, 0, 0, 0.82),
+    0 0 0 1.5px rgba(235, 208, 138, 0.85);
+  transition: none;
+}
+
+/* 展开动词面板时的双向高亮（可单击直接飞入槽位！） */
+.table-card.is-slot-compatible {
+  cursor: pointer;
+  animation: pulseEmerald 1.3s infinite ease-in-out;
+  z-index: 25;
+}
+.table-card.is-slot-dimmed {
+  opacity: 0.34;
+  filter: saturate(0.45) brightness(0.75);
+}
+
+.table-card.is-cooling .card-art-box {
+  filter: saturate(0.28) brightness(0.72);
+}
+.table-card.is-cooling .card-plate {
+  background: linear-gradient(180deg, #cfc9bc 0%, #c1bbb0 100%);
+}
+.table-card.is-cooling .card-title {
+  color: #464e52;
+}
+
+.table-card.is-spawning {
+  animation: cardSpawn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 卡图上部窗格：约 70% 全出血直抵三边 */
+.card-art-box {
+  position: relative;
+  width: 100%;
+  height: 114px;
+  background: #0a1012;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-art-box img,
+.card-art-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* 顶部极细色调识物条（可选，用于危机卡微警示） */
+.table-card[data-category="threat"] .table-card-inner {
+  background: #e5d8d2;
+}
+.table-card[data-category="threat"] {
+  box-shadow:
+    0 9px 20px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(217, 122, 43, 0.55);
+}
+
+/* 时效卡：暗色半透时间药丸条紧贴卡图底边（严格仿密教模拟器） */
+.card-timer-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(8, 12, 14, 0.84);
+  color: #f4f2eb;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.card-timer-pill.is-cooldown {
+  background: rgba(12, 27, 34, 0.9);
+  border: 1px solid rgba(124, 224, 245, 0.55);
+  color: #a9e9f7;
+}
+
+/* 卡牌下部：温润米白旧纸标题板（约 30%，深炭黑衬线标题） */
+.card-plate {
+  flex: 1;
+  padding: 4px 6px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #e5e0d4 0%, #dad4c6 100%);
+  border-top: 1px solid rgba(20, 24, 26, 0.25);
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: #161a1c;
+  text-align: center;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 堆叠计数圆角灰白徽章：跨坐在标题板右下角（严格仿密教模拟器） */
+.card-stack-badge {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  z-index: 6;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #edeae0;
+  border: 1.5px solid #1a2428;
+  color: #151b1e;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}

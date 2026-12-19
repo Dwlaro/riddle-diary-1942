@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汤姆·里德尔的日记 — Tom Riddle's Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/board.css" />
+  <link rel="stylesheet" href="./css/cards.css" />
+</head>
+<body>
+  <!-- file:// 协议温馨提示（仅在非 HTTP 环境加载模块失败时由内联脚本激活） -->
+  <div id="protocol-warning" class="protocol-warning hidden">
+    <div class="protocol-box">
+      <h2>需要通过本地静态服务器运行</h2>
+      <p>本项目使用标准 ES6 模块化架构，浏览器安全策略限制直接双击 <code>file://</code> 打开。</p>
+      <p>请在项目目录运行 <code>python -m http.server 8080</code> 后访问 <code>http://localhost:8080</code>，或使用 VS Code Live Server / GitHub Pages 打开。</p>
+    </div>
+  </div>
+
+  <!-- 背景烛火尘埃层 -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- 开场帷幕（标题页） -->
+  <section id="title-screen" class="title-screen">
+    <div class="title-vignette"></div>
+    <div class="title-card">
+      <div id="title-crest" class="title-crest" aria-hidden="true"></div>
+      <div class="title-era">HOGWARTS · SEPTEMBER 1, 1942</div>
+      <h1 class="title-main">汤姆·里德尔的日记</h1>
+      <p class="title-sub">TOM RIDDLE'S DIARY · 1942</p>
+      <div class="title-divider"><span></span><i>✦</i><span></span></div>
+      <p class="title-prologue">
+        礼堂天花板映出九月阴沉的云层。你别上崭新的银绿色级长徽章，收好斯拉格霍恩的烫金请柬，
+        在悬浮的烛火下露出无可挑剔的微笑——而在城堡石壁深处，只有你听得见那一声低沉的嘶鸣。
+      </p>
+      <div class="title-actions">
+        <button id="btn-continue-game" class="btn-brass btn-primary hidden" type="button">
+          继续五年级档案
+        </button>
+        <button id="btn-new-game" class="btn-brass btn-primary" type="button">
+          踏入霍格沃茨礼堂
+        </button>
+        <button id="btn-title-endings" class="btn-brass btn-ghost" type="button">
+          结局图鉴 <span id="title-ending-count" class="badge-pill">0/5</span>
+        </button>
+      </div>
+      <p class="title-footnote">
+        《Web程序设计》非商业同人课程作品 · 玩法灵感致敬《密教模拟器》 · 原创前端代码、木刻版画卡面、矢量书桌与 Web Audio 合成音效
+      </p>
+    </div>
+  </section>
+
+  <!-- 游戏主工作区 -->
+  <div id="game-shell" class="game-shell hidden">
+    <!-- 顶部黄铜 HUD 栏 -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <button id="btn-back-title" class="hud-brand" type="button" title="返回标题页（自动保存）">
+          <span class="brand-sigil">❖</span>
+          <span class="brand-name">汤姆·里德尔的日记</span>
+        </button>
+        <div class="hud-divider"></div>
+        <div id="hud-term-badge" class="hud-pill hud-term" data-tooltip="1942年9月 · 新学年开始" tabindex="0">
+          <span class="pill-dot"></span>
+          <span id="hud-term-text" class="hud-term-script">September 1942 · The New Term</span>
+        </div>
+        <div id="hud-watch-badge" class="hud-pill hud-watch hidden" title="邓布利多的警觉程度">
+          <span class="watch-label">邓布利多的警觉</span>
+          <span id="hud-watch-level" class="watch-val">平静</span>
+        </div>
+      </div>
+
+      <!-- 时间流速控制（红茶杯暂停 + 三档霍格沃茨沙漏流速） -->
+      <div class="hud-center" role="group" aria-label="时间流速控制">
+        <div class="hud-time-capsule">
+          <button id="btn-pause" class="hud-tool-btn speed-btn speed-toggle-btn" data-speed="0" type="button"
+                  data-tooltip="红茶杯 · 暂停时间 (Space)" aria-label="暂停或继续时间">
+            <span id="icon-pause" class="hud-icon-slot"></span>
+          </button>
+          <span class="capsule-sep" aria-hidden="true"></span>
+          <button id="btn-speed-1" class="hud-tool-btn speed-btn active" data-speed="1" type="button"
+                  data-tooltip="静流沙漏 · 1× 常速流逝 (键 1)" aria-label="正常速度 1倍">
+            <span id="icon-speed-1" class="hud-icon-slot"></span>
+          </button>
+          <button id="btn-speed-2" class="hud-tool-btn speed-btn" data-speed="2" type="button"
+                  data-tooltip="双流沙漏 · 2× 二倍流速 (键 2)" aria-label="二倍速 2倍">
+            <span id="icon-speed-2" class="hud-icon-slot"></span>
+          </button>
+          <button id="btn-speed-3" class="hud-tool-btn speed-btn" data-speed="3" type="button"
+                  data-tooltip="飞翼沙漏 · 3× 三倍疾速 (键 3)" aria-label="三倍速 3倍">
+            <span id="icon-speed-3" class="hud-icon-slot"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 桌面魔法器具图标栏（悬浮显示功能说明，并与四角摆件联动） -->
+      <div class="hud-right">
+        <button id="btn-tidy" class="hud-tool-btn" type="button"
+                data-tooltip="紫杉木魔杖 · 整理桌面卡牌 (T)" aria-label="整理桌面卡牌">
+          <span id="icon-tidy" class="hud-icon-slot"></span>
+        </button>
+        <button id="btn-center" class="hud-tool-btn" type="button"
+                data-tooltip="黄铜指南针 · 居中书桌视角 (C)" aria-label="居中书桌视角">
+          <span id="icon-center" class="hud-icon-slot"></span>
+        </button>
+        <button id="btn-notebook" class="hud-tool-btn hud-tool-accent" type="button"
+                data-tooltip="羽毛笔 · 里德尔手记 (Tab)" aria-label="打开或收起里德尔手记">
+          <span id="icon-notebook" class="hud-icon-slot"></span>
+          <span id="notebook-unread-dot" class="unread-dot hidden"></span>
+        </button>
+        <div class="hud-divider"></div>
+        <!-- 魔法音乐盒（收纳交互音效与书房氛围音开关） -->
+        <div class="music-box-wrap" id="music-box-wrap">
+          <button id="btn-music-box" class="hud-tool-btn hud-music-btn active" type="button"
+                  data-tooltip="魔法音乐盒 · 音效与书房氛围 (M)" data-tooltip-align="right"
+                  aria-expanded="false" aria-haspopup="true" aria-label="魔法音乐盒音频控制">
+            <span id="icon-music-box" class="hud-icon-slot"></span>
+          </button>
+          <div id="music-box-popover" class="music-box-popover hidden" role="menu" aria-label="音频设置">
+            <div class="music-popover-head">
+              <span class="music-popover-title">✦ 魔法音乐盒</span>
+              <span class="music-popover-sub">AUDIO</span>
+            </div>
+            <button id="btn-sfx" class="music-toggle-row active" type="button" role="menuitemcheckbox" aria-checked="true">
+              <span class="music-row-info">
+                <span class="music-row-name">交互音效</span>
+                <span class="music-row-hint">翻牌、摆件与钟鸣 (M)</span>
+              </span>
+              <span class="music-switch-pill" aria-hidden="true"></span>
+            </button>
+            <button id="btn-ambient" class="music-toggle-row active" type="button" role="menuitemcheckbox" aria-checked="true">
+              <span class="music-row-info">
+                <span class="music-row-name">书房氛围音</span>
+                <span class="music-row-hint">斯莱特林地窖低鸣</span>
+              </span>
+              <span class="music-switch-pill" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <button id="btn-restart" class="hud-tool-btn hud-turner-btn" type="button"
+                data-tooltip="时间转换器 · 重开本局" data-tooltip-align="right" aria-label="重开本局">
+          <span id="icon-restart" class="hud-icon-slot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 柔和的新手引导条（前几步自然提示，完成后自动淡出） -->
+    <div id="onboarding-banner" class="onboarding-banner hidden">
+      <span class="onboarding-sigil">✦</span>
+      <span id="onboarding-text"></span>
+      <button id="btn-dismiss-guide" class="onboarding-close" type="button" title="隐藏引导">知道了</button>
+    </div>
+
+    <!-- 主书桌视口 -->
+    <main id="board-viewport" class="board-viewport">
+      <!-- 可有限平移/缩放的霍格沃茨实木书桌世界层 -->
+      <div id="board-world" class="board-world">
+        <div class="hogwarts-desk">
+          <div class="desk-wood-frame" aria-hidden="true">
+            <span class="desk-corner-brass tl"></span>
+            <span class="desk-corner-brass tr"></span>
+            <span class="desk-corner-brass bl"></span>
+            <span class="desk-corner-brass br"></span>
+            <div class="desk-plaque">T. M. RIDDLE · SLYTHERIN · 1942</div>
+          </div>
+          <div class="desk-leather-mat" aria-hidden="true">
+            <div id="desk-surface-layer" class="desk-surface-layer"></div>
+            <div class="desk-gold-inlay"></div>
+            <div class="desk-candle-glow"></div>
+          </div>
+          <!-- 可交互的哈利波特风四角摆件（点击触发暂停/手记/整理/居中与魔法特效） -->
+          <div id="desk-props-layer" class="desk-props-layer"></div>
+        </div>
+        <div id="verbs-layer" class="verbs-layer"></div>
+        <div id="cards-layer" class="cards-layer"></div>
+      </div>
+
+      <!-- 拖拽卡牌时的全局顶层浮层（确保始终浮于动词面板与审视卡之上） -->
+      <div id="drag-portal" class="drag-portal" aria-hidden="true"></div>
+      <!-- 拖拽时的全局辅助提示 -->
+      <div id="drag-hint" class="drag-hint hidden"></div>
+
+      <!-- 底部简短叙事飘字（Toast / 低语） -->
+      <div id="whisper-stack" class="whisper-stack" aria-live="polite"></div>
+
+      <!-- 左下角卡牌/槽位审视卡片（点击桌面任意卡牌立即查看） -->
+      <aside id="inspector-dock" class="inspector-dock hidden" aria-label="卡牌审视">
+        <button id="btn-close-inspector" class="dock-close" type="button" title="关闭审视 (X / Esc)">×</button>
+        <div class="inspector-top">
+          <div id="inspector-art" class="inspector-art"></div>
+          <div class="inspector-meta">
+            <div id="inspector-category" class="inspector-category"></div>
+            <h3 id="inspector-title" class="inspector-title"></h3>
+            <div id="inspector-timer" class="inspector-timer hidden"></div>
+          </div>
+        </div>
+        <p id="inspector-desc" class="inspector-desc"></p>
+        <div id="inspector-aspects" class="inspector-aspects"></div>
+        <div id="inspector-hint" class="inspector-hint hidden"></div>
+      </aside>
+
+      <!-- 可自由拖动的动词行动面板（拖动标题栏可任意移动位置；关闭时自动归还未启动的槽内卡牌） -->
+      <aside id="verb-drawer" class="verb-drawer hidden" aria-label="行动槽控制台">
+        <div id="verb-drawer-header" class="drawer-header is-draggable" title="按住此处可自由拖动面板">
+          <div class="drawer-title-wrap">
+            <span class="drawer-drag-grip" aria-hidden="true">⋮⋮</span>
+            <div id="verb-drawer-art" class="drawer-verb-art"></div>
+            <div>
+              <div id="verb-drawer-sub" class="drawer-subtitle"></div>
+              <h2 id="verb-drawer-title" class="drawer-title"></h2>
+            </div>
+          </div>
+          <button id="btn-close-verb" class="dock-close" type="button" title="关闭面板并取出槽内卡牌 (X / Esc)">×</button>
+        </div>
+
+        <div id="verb-drawer-body" class="drawer-body">
+          <!-- 动态渲染：待机槽位 / 运行倒计时 / 完成结果收取 -->
+        </div>
+      </aside>
+
+      <!-- 右侧可折叠「里德尔手记」面板 -->
+      <aside id="notebook-drawer" class="notebook-drawer hidden" aria-label="里德尔手记">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-subtitle">TOM MARVOLO RIDDLE · 1942</div>
+            <h2 class="drawer-title">里德尔手记</h2>
+          </div>
+          <button id="btn-close-notebook" class="dock-close" type="button" title="收起手记">×</button>
+        </div>
+        <nav class="notebook-tabs" role="tablist">
+          <button class="nb-tab active" data-tab="clues" type="button">线索</button>
+          <button class="nb-tab" data-tab="recipes" type="button">已发现配方</button>
+          <button class="nb-tab" data-tab="log" type="button">学年记录</button>
+          <button class="nb-tab" data-tab="endings" type="button">结局图鉴</button>
+        </nav>
+        <div id="notebook-content" class="notebook-content"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 结局图鉴 / 结算遮罩模态框 -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-warning').classList.remove('hidden');
+    }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

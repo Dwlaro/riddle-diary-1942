@@ -1,0 +1,9 @@
+# 离线美术生成脚本与最终作业提交打包目录（不随 GitHub Pages 发布）
+tools/
+提交材料/
+**/__pycache__/
+*.pyc
+*.zip
+*.docx
+.DS_Store
+Thumbs.db
